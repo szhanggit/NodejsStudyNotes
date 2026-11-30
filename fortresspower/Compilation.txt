@@ -1,0 +1,2 @@
+$ cd components/manager-fmp_visualization && npx tsc --noEmit --project tsconfig.json
+$ cd components/manager-fmp_visualization && npx tsc --noEmit src/private/clients/ra-physical-client.ts

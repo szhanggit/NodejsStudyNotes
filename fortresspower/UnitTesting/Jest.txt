@@ -1,0 +1,42 @@
+You're absolutely right! Both `test()` and `it()` are valid Jest functions, but you're correct that `test()` is more commonly used in modern Jest code.
+
+## Jest Test Function Equivalents:
+
+- **`test()`** - The standard function name
+- **`it()`** - An alias for `test()` (shorter, more readable)
+
+Both work exactly the same way:
+
+```javascript
+// These are equivalent:
+test('should return a valid response', async () => {
+  // test code
+});
+
+it('should return a valid response', async () => {
+  // test code
+});
+```
+
+## In the FMP Visualization test file:
+
+The file uses `it()` instead of `test()`, but it's still Jest. The choice between `it()` and `test()` is mostly stylistic:
+
+- **`it()`** - More BDD (Behavior Driven Development) style, reads like "it should do something"
+- **`test()`** - More straightforward, reads like "test that something happens"
+
+## Your example is correct:
+
+```javascript
+test('returns a list of users', async () => {
+  const response = await request(app).get('/users');
+  expect(response.status).toBe(200);
+  expect(response.body).toEqual([
+    { id: 1, name: 'Alice' },
+    { id: 2, name: 'Bob' },
+    { id: 3, name: 'Charlie' },
+  ]);
+});
+```
+
+The FMP Visualization test file could be rewritten using `test()` instead of `it()` and it would work exactly the same way. Both are Jest!

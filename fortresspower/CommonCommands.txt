@@ -1,0 +1,86 @@
+docker pull node:18-alpine
+docker pull node:20.12.2-alpine
+netstat -ano | findstr :62626
+docker pull node:24-alpine
+docker pull node:22-alpine
+docker pull node:20-alpine
+docker pull node:18-slim
+docker pull mcr.microsoft.com/dotnet/aspnet:8.0
+
+npm config set registry https://registry.npmjs.org/				(Use official npm registry)
+npm config set registry https://registry.npmmirror.com/			(Use CN mirror, prefer)
+npm config get registry
+
+npm config set registry https://r.cnpmjs.org/
+npm config set registry https://registry.jfrog.org/npm/registry
+npm config set registry https://mirrors.cloud.tencent.com/npm/
+npm config set registry https://repo.huaweicloud.com/repository/npm/
+npm config set registry http://mirrors.163.com/npm/
+npm config set registry https://npm.aliyun.com
+npm config set registry https://mirrors.ustc.edu.cn/npm/
+npm config set registry https://mirrors.tuna.tsinghua.edu.cn/npm/
+npm config set registry https://r.cnpmjs.org/
+
+
+
+
+
+Open Docker Desktop -> Settings -> Docker Engine.
+{
+  "builder": {
+    "gc": {
+      "defaultKeepStorage": "20GB",
+      "enabled": true
+    }
+  },
+  "experimental": false
+}
+
+
+
+
+
+
+
+Check what process is using port 50051：
+netstat -ano | findstr :50054
+tasklist /FI "PID eq 61101"
+taskkill /PID 12345 /F
+
+
+
+
+Settings -> Docker Engine
+{
+  "experimental": false,
+  "features": {
+    "buildkit": true
+  },
+  "registry-mirrors": [
+    "https://registry.docker-cn.com",
+    "https://docker.m.daocloud.io",
+    "https://mirror.iscas.ac.cn",
+    "https://mirror.ccs.tencentyun.com"
+  ]
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

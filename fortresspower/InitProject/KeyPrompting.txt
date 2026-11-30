@@ -1,0 +1,1 @@
+Study the app in D:\git\cmsandbox\components\manager-fmp_visualization. Taking this as reference, plan to build an app in D:\git\cmsandbox\components\manager-homeowner. Now write something simple in @main.ts so that manager-homeowner can be run. 

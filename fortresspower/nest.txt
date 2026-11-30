@@ -1,0 +1,5 @@
+npm install -g @Nestjs/cli
+npm update -g @Nestjs/cli
+nest -h
+nest --version	(11.0.7)
+

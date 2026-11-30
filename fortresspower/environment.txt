@@ -1,0 +1,106 @@
+https://nodejs.org		Download NodeJS
+To test if it is successfully installed:
+npm -v				--10.9.2
+node -v				--v22.17.1
+
+(Need to reboot computer.)
+
+For fast downloading:
+npm config set registry=https://registry.npm.taobao.org
+cnpm install express
+npm config get registry
+npm config set registry=http://registry.npmjs.org			
+npm config set registry https://registry.npmmirror.com
+
+Dev environment:
+IDEA
+https://www.jetbrains.com/idea/download/?section=windows
+
+
+
+After open IDEA:
+Go plugin: install nodejs.
+
+file -> new -> Project -> Express 
+app.js is the starting point.
+
+To start the nodejs app:
+Go to terminal:
+npm run start
+http://localhost:3000/
+
+
+--------------------------------------------------------------------------------
+Install Mongo:
+docker pull mongo
+docker run -d --name FirstMongo -v /my/own/datadir:/data/db -p 27017:27017 mongo
+docker exec -it FirstMongo mongosh		--access mongo shell
+
+show dbs
+use sample
+db.persons.insertOne({name: "Luke", age: 22})
+show dbs			--sample
+show collections		--persons
+
+db.persons.insertMany([{name:"Lee", age:24},{ name:"Mary" , age:25}])
+
+db.persons.find()
+db.persons.find({name:"Luke"})
+db.persons.find({name:"Luke", age:22})
+db.persons.find({name:{$in: ["Luke","Lee"]}})
+
+
+Set password for mongo db:
+use admin
+db.createUser({user:'root', pwd: '123456', roles: ['root']})
+db.auth('root','123456')
+
+
+--------------------------------------------------------------------------------
+Use npm:
+cd D:\Documents\StudyTemp\NodeJSStudyNotes\Projects
+mkdir ./test
+cd ./test
+npm init				--It is for creating package.json
+npm i mathjs			--dependencies will be added into package.json
+npm uninstall lodash			--an example abou uninstall
+
+How to use a npm package:
+const math = require("mathjs");
+console.log(math.e)
+
+npm install -g jshint			--Global installation
+npm root -g			--check the global installation path
+
+Use globally installed npm:
+npm link express
+
+--------------------------------------------------------------------------------
+Use yarn:
+https://yarnpkg.com
+npm install -g yarn
+yarn --version
+
+yarn config set registry https://registry.npm.taobao.org -g
+yarn config set sass_binary_site http://cdn.npm.taobao.org/dist/node-sass -g
+
+
+--------------------------------------------------------------------------------
+Create an ORM nodejs project:
+use steven
+db.createCollection("steven")
+show tables
+db.steven.insertOne({"name":"steven"})
+db.steven.find()
+
+cd ./test
+npm init
+npm install mongoose --save -dev		(8.16.4)
+
+node ./index.js
+(npm run run)
+http://localhost:8000
+
+
+
+

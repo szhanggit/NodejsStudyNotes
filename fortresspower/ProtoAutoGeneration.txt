@@ -1,0 +1,6 @@
+D:\git\cmsandbox\components\manager-fmp_visualization\tests\integration\node_modules\grpc-tools\bin\protoc.exe
+Check this file.
+
+Install visual C++
+npm install -g grpc-tools
+npm install -g ts-proto
