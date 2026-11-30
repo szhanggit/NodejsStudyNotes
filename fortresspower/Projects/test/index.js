@@ -1,0 +1,1 @@
+require('./controller/controller.js');console.log("MVC应用已启动");
