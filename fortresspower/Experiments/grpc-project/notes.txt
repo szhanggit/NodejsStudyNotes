@@ -1,0 +1,169 @@
+mkdir grpc-project
+cd grpc-project
+npm init -y		creates a package.json file (npm create is an alias for npm init.)
+npm install --save-dev typescript @types/node		Install TypeScript and the Node.js type definitions as development dependencies
+npm install --save-dev ts-node tsconfig-paths		for running TypeScript files directly without pre-compiling during development
+
+npx tsc --init		Generate a tsconfig.json file
+
+
+• Open tsconfig.json and adjust the compilerOptions as needed for your project. Common options for Node.js include: 
+	• "target": "es2020" (or a newer ES version) 
+	• "module": "commonjs" (or "NodeNext" for ES Modules) 
+	• "outDir": "./dist" (the output directory for compiled JavaScript) 
+	• "strict": true (enables strict type-checking) 
+	• "esModuleInterop": true (for better interoperability with CommonJS modules) 
+
+
+    mkdir src
+    New-Item -Path src/main.ts -ItemType File
+
+
+
+• Modify your package.json to include scripts for building and running your application: 
+
+    {
+      "name": "my-ts-project",
+      "version": "1.0.0",
+      "description": "",
+      "main": "dist/main.js",
+      "scripts": {
+        "build": "tsc",
+        "start": "node dist/main.js",
+        "dev": "ts-node src/main.ts"
+      },
+      "keywords": [],
+      "author": "",
+      "license": "ISC",
+      "devDependencies": {
+        "@types/node": "^20.x.x",
+        "ts-node": "^10.x.x",
+        "typescript": "^5.x.x"
+      }
+    }
+
+npm run build
+npm start
+
+
+npm run dev	(npm run build; npm start)
+
+
+
+
+
+--------------------------------------
+Debug:
+Click debug icon -> Create a launch.json file -> Nodejs
+Click debug icon -> Select "Debug Typescript" -> Run
+
+
+
+
+Packages need to be installed.
+npm install @grpc/grpc-js @grpc/proto-loader
+npm install js-yaml@^4.1.0 winston@^3.17.0 uuid@^11.1.0
+
+
+
+npm install --save-dev @types/jest@^30.0.0 @types/js-yaml@^4.0.5 @types/node@^22.16.0 @types/uuid@^10.0.0 eslint@^9.18.0 eslint-config-prettier@^10.0.1 eslint-plugin-prettier@^5.2.2 jest@^29.7.0 nodemon@^3.1.10 prettier@^3.4.2 ts-jest@^29.2.5 ts-node@^10.9.2 ts-proto@^2.7.3
+  
+
+When debug user.service.ts, do not run 'npm run start'. Just clicking debug, it is enough.
+
+
+
+
+
+http://localhost:50058
+SiteDataService / GetUserInfo
+{
+    "request_id": "mollit voluptate aliqua Lorem qui",
+    "user_id": 340
+}
+
+
+After you modified code, make sure that "npm run build" and refresh debugger.
+
+
+--It is for making IoC.
+npm install typescript reflect-metadata inversify
+
+
+
+npm install google-protobuf@^3.21.0
+npm install @types/google-protobuf@^3.15.0
+
+npm install --save-dev protoc
+npm install --save-dev ts-proto
+protoc --version (Global)
+npx protoc --version
+npm run gen:proto
+
+
+Joaquin
+npm run gen:proto
+
+
+
+
+
+
+Input:
+tenant.1930498522973798400.team-1
+
+Output:
+tenantId => 1930498522973798400
+subtenantType => team
+subtenantId => 1
+
+
+Input:
+tenant.1930498522973798400.sub-16
+
+Output:
+tenantId => 1930498522973798400
+subtenantType => sub
+subtenantId => 16
+
+
+
+Input:
+tenant.1930498522973798400.dist-743
+
+Output:
+tenantId => 1930498522973798400
+subtenantType => dist
+subtenantId => 743
+
+
+Input:
+tenant.1930498522973798400
+
+Output:
+tenantId => 1930498522973798400
+subtenantType => null
+subtenantId => null
+
+Please implement it in C#.
+
+
+
+
+
+
+
+
+
+------------------------
+IoC
+npm install inversify
+npm install --save-dev reflect-metadata
+tsconfig.json
+{
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "types": ["reflect-metadata"]
+  }
+}

@@ -1,0 +1,28 @@
+https://github.com/flolu/docker-typescript-debug/tree/master
+
+yarn init -y
+yarn add express 
+yarn add -D @types/express @types/node typescript
+
+
+
+yarn add -D ts-node
+docker-compose -f docker-compose.yml up --build
+
+
+http://localhost:3000
+
+
+
+
+Hotload:
+yarn add -D nodemon
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,21 @@
+version: '3'
+services:
+  app1:
+    image: node:20
+    working_dir: /usr/src/app
+    volumes:
+      - ./:/usr/src/app
+    ports:
+      - "3000:3000"
+      - "9229:9229"
+    command: sh -lc "yarn install --frozen-lockfile || yarn install && ./node_modules/.bin/tsc -p tsconfig.json && (./node_modules/.bin/tsc -w --preserveWatchOutput &) && ./node_modules/.bin/nodemon --signal SIGINT --watch dist --ext js --exec \"node --inspect=0.0.0.0:9229\" dist/app1.js"
+
+  app2:
+    image: node:20
+    working_dir: /usr/src/app
+    volumes:
+      - ./:/usr/src/app
+    ports:
+      - "3001:3000"
+      - "9230:9229"
+    command: sh -lc "yarn install --frozen-lockfile || yarn install && ./node_modules/.bin/tsc -p tsconfig.json && (./node_modules/.bin/tsc -w --preserveWatchOutput &) && ./node_modules/.bin/nodemon --signal SIGINT --watch dist --ext js --exec \"node --inspect=0.0.0.0:9230\" dist/app2.js"    

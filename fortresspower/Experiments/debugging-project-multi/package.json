@@ -1,0 +1,31 @@
+{
+  "name": "debugging-project",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "dev": "nodemon -L app1.ts"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.3.0",
+    "nodemon": "^3.1.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  },
+  "nodemonConfig": {
+    "watch": [
+      "app1.ts"
+    ],
+    "ext": "ts",
+    "execMap": {
+       "ts": "node --require ts-node/register/transpile-only --enable-source-maps"
+    },
+    "nodeArgs": [
+      "--inspect=9229"
+    ]
+  }
+}

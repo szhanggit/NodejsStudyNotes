@@ -1,0 +1,88 @@
+1. Initialize the Node.js Project:
+    mkdir my-ts-project
+    cd my-ts-project
+
+2. Initialize a new Node.js project, which creates a package.json file:
+    npm init -y
+
+3. Install TypeScript and the Node.js type definitions as development dependencies:
+    npm install --save-dev typescript @types/node
+    npm i --save-dev @types/node
+
+4. Optionally, install ts-node for running TypeScript files directly without pre-compiling during development:
+    npm install --save-dev ts-node
+
+5. Generate a tsconfig.json file, which configures the TypeScript compiler:
+    npx tsc --init
+
+
+Open tsconfig.json and adjust the compilerOptions as needed for your project. Common options for Node.js include:
+"target": "es2020" (or a newer ES version)
+"module": "commonjs" (or "NodeNext" for ES Modules)
+"outDir": "./dist" (the output directory for compiled JavaScript)
+"strict": true (enables strict type-checking)
+"esModuleInterop": true (for better interoperability with CommonJS modules)
+
+
+
+mkdir src
+touch src/index.ts
+
+6. Build and Run:
+PS D:\Documents\StudyTemp\NodeJSStudyNotes\my-ts-project> npm run build
+Run your application:
+PS D:\Documents\StudyTemp\NodeJSStudyNotes\my-ts-project> npm start
+
+Or
+During development, you can use ts-node to run directly without a separate build step:
+npm run dev
+
+
+tsconfig.json
+"types": ["node"],
+
+
+--------------------------------------
+Debug:
+npm install --save-dev ts-node tsconfig-paths
+
+Click debug icon -> Create a launch.json file -> Nodejs
+
+Click debug icon -> Select "Debug Typescript" -> Run
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

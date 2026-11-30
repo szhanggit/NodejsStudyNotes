@@ -1,0 +1,12 @@
+version: '3'
+services:
+  app1:
+    image: node:20
+    volumes:
+      - ./node_modules:/node_modules
+      - ./package.json:/package.json
+      - ./tsconfig.json:/tsconfig.json
+      - ./app1.ts:/app1.ts
+    ports:
+      - "3000:3000"
+    command: yarn ts-node app1.ts

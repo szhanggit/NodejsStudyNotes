@@ -1,0 +1,368 @@
+Here's a complete example of applying IoC in Node.js with TypeScript using Inversify:
+
+## Project Structure
+```
+src/
+├── interfaces/
+│   ├── Weapon.ts
+│   └── Armor.ts
+├── implementations/
+│   ├── Sword.ts
+│   ├── Dagger.ts
+│   ├── SteelArmor.ts
+│   └── LeatherArmor.ts
+├── entities/
+│   ├── Knight.ts
+│   └── Archer.ts
+├── services/
+│   └── BattleService.ts
+├── constants/
+│   └── Types.ts
+├── container.ts
+└── index.ts
+```
+
+## 1. Interfaces
+
+**`src/interfaces/Weapon.ts`**
+```typescript
+export interface Weapon {
+    name: string;
+    damage: number;
+    attack(): string;
+}
+```
+
+**`src/interfaces/Armor.ts`**
+```typescript
+export interface Armor {
+    name: string;
+    defense: number;
+    protect(): string;
+}
+```
+
+## 2. Implementations
+
+**`src/implementations/Sword.ts`**
+```typescript
+import { Weapon } from '../interfaces/Weapon';
+import { injectable } from 'inversify';
+
+@injectable()
+export class Sword implements Weapon {
+    name = 'Steel Sword';
+    damage = 15;
+
+    attack(): string {
+        return `Swinging ${this.name} for ${this.damage} damage!`;
+    }
+}
+```
+
+**`src/implementations/Dagger.ts`**
+```typescript
+import { Weapon } from '../interfaces/Weapon';
+import { injectable } from 'inversify';
+
+@injectable()
+export class Dagger implements Weapon {
+    name = 'Sharp Dagger';
+    damage = 8;
+
+    attack(): string {
+        return `Stabbing with ${this.name} for ${this.damage} damage!`;
+    }
+}
+```
+
+**`src/implementations/SteelArmor.ts`**
+```typescript
+import { Armor } from '../interfaces/Armor';
+import { injectable } from 'inversify';
+
+@injectable()
+export class SteelArmor implements Armor {
+    name = 'Steel Plate Armor';
+    defense = 20;
+
+    protect(): string {
+        return `Blocking with ${this.name} (${this.defense} defense)!`;
+    }
+}
+```
+
+**`src/implementations/LeatherArmor.ts`**
+```typescript
+import { Armor } from '../interfaces/Armor';
+import { injectable } from 'inversify';
+
+@injectable()
+export class LeatherArmor implements Armor {
+    name = 'Leather Armor';
+    defense = 10;
+
+    protect(): string {
+        return `Dodging with ${this.name} (${this.defense} defense)!`;
+    }
+}
+```
+
+## 3. Entities
+
+**`src/entities/Knight.ts`**
+```typescript
+import { inject, injectable } from 'inversify';
+import { Weapon } from '../interfaces/Weapon';
+import { Armor } from '../interfaces/Armor';
+import { TYPES } from '../constants/Types';
+
+@injectable()
+export class Knight {
+    constructor(
+        @inject(TYPES.Weapon) private weapon: Weapon,
+        @inject(TYPES.Armor) private armor: Armor
+    ) {}
+
+    fight(): string {
+        return `Knight is fighting!\n${this.weapon.attack()}\n${this.armor.protect()}`;
+    }
+
+    describe(): string {
+        return `Knight equipped with ${this.weapon.name} and ${this.armor.name}`;
+    }
+}
+```
+
+**`src/entities/Archer.ts`**
+```typescript
+import { inject, injectable } from 'inversify';
+import { Weapon } from '../interfaces/Weapon';
+import { Armor } from '../interfaces/Armor';
+import { TYPES } from '../constants/Types';
+
+@injectable()
+export class Archer {
+    constructor(
+        @inject(TYPES.Weapon) private weapon: Weapon,
+        @inject(TYPES.Armor) private armor: Armor
+    ) {}
+
+    fight(): string {
+        return `Archer is fighting!\n${this.weapon.attack()}\n${this.armor.protect()}`;
+    }
+
+    describe(): string {
+        return `Archer equipped with ${this.weapon.name} and ${this.armor.name}`;
+    }
+}
+```
+
+## 4. Service
+
+**`src/services/BattleService.ts`**
+```typescript
+import { inject, injectable } from 'inversify';
+import { Knight } from '../entities/Knight';
+import { Archer } from '../entities/Archer';
+import { TYPES } from '../constants/Types';
+
+@injectable()
+export class BattleService {
+    constructor(
+        @inject(TYPES.Knight) private knight: Knight,
+        @inject(TYPES.Archer) private archer: Archer
+    ) {}
+
+    startBattle(): string {
+        return `
+=== BATTLE BEGINS ===
+${this.knight.describe()}
+${this.archer.describe()}
+
+${this.knight.fight()}
+${this.archer.fight()}
+=== BATTLE ENDS ===
+        `.trim();
+    }
+}
+```
+
+## 5. Constants
+
+**`src/constants/Types.ts`**
+```typescript
+const TYPES = {
+    Weapon: Symbol.for('Weapon'),
+    Armor: Symbol.for('Armor'),
+    Knight: Symbol.for('Knight'),
+    Archer: Symbol.for('Archer'),
+    BattleService: Symbol.for('BattleService')
+};
+
+export { TYPES };
+```
+
+## 6. Container Configuration
+
+**`src/container.ts`**
+```typescript
+import { Container } from 'inversify';
+import { TYPES } from './constants/Types';
+
+// Interfaces
+import { Weapon } from './interfaces/Weapon';
+import { Armor } from './interfaces/Armor';
+
+// Implementations
+import { Sword } from './implementations/Sword';
+import { Dagger } from './implementations/Dagger';
+import { SteelArmor } from './implementations/SteelArmor';
+import { LeatherArmor } from './implementations/LeatherArmor';
+
+// Entities
+import { Knight } from './entities/Knight';
+import { Archer } from './entities/Archer';
+
+// Services
+import { BattleService } from './services/BattleService';
+
+// Create container instance
+const container = new Container();
+
+// Bind interfaces to implementations
+container.bind<Weapon>(TYPES.Weapon).to(Sword); // Default to Sword
+container.bind<Armor>(TYPES.Armor).to(SteelArmor); // Default to SteelArmor
+
+// Bind entities
+container.bind<Knight>(TYPES.Knight).to(Knight);
+container.bind<Archer>(TYPES.Archer).to(Archer);
+
+// Bind services
+container.bind<BattleService>(TYPES.BattleService).to(BattleService);
+
+// Named bindings for different configurations
+container.bind<Weapon>('Sword').to(Sword);
+container.bind<Weapon>('Dagger').to(Dagger);
+container.bind<Armor>('SteelArmor').to(SteelArmor);
+container.bind<Armor>('LeatherArmor').to(LeatherArmor);
+
+export { container };
+```
+
+## 7. Main Application
+
+**`src/index.ts`**
+```typescript
+import 'reflect-metadata'; // Required for Inversify
+import { container } from './container';
+import { TYPES } from './constants/Types';
+import { BattleService } from './services/BattleService';
+import { Knight } from './entities/Knight';
+import { Archer } from './entities/Archer';
+
+// Example 1: Default battle
+console.log('=== DEFAULT BATTLE ===');
+const battleService = container.get<BattleService>(TYPES.BattleService);
+console.log(battleService.startBattle());
+
+console.log('\n' + '='.repeat(50) + '\n');
+
+// Example 2: Get individual components
+console.log('=== INDIVIDUAL COMPONENTS ===');
+const knight = container.get<Knight>(TYPES.Knight);
+const archer = container.get<Archer>(TYPES.Archer);
+
+console.log(knight.describe());
+console.log(archer.describe());
+
+console.log('\n' + '='.50 + '\n');
+
+// Example 3: Using named bindings
+console.log('=== CUSTOM EQUIPMENT ===');
+const customContainer = new Container();
+customContainer.bind<Weapon>(TYPES.Weapon).to(Dagger);
+customContainer.bind<Armor>(TYPES.Armor).to(LeatherArmor);
+customContainer.bind<Knight>(TYPES.Knight).to(Knight);
+
+const customKnight = customContainer.get<Knight>(TYPES.Knight);
+console.log(customKnight.describe());
+console.log(customKnight.fight());
+```
+
+## 8. Package.json Dependencies
+
+**`package.json`**
+```json
+{
+  "name": "inversify-example",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "ts-node src/index.ts",
+    "build": "tsc",
+    "dev": "ts-node-dev src/index.ts"
+  },
+  "dependencies": {
+    "inversify": "^6.0.1",
+    "reflect-metadata": "^0.1.13"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.0",
+    "ts-node-dev": "^2.0.0"
+  }
+}
+```
+
+## 9. TypeScript Configuration
+
+**`tsconfig.json`**
+```json
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020"],
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "outDir": "./dist",
+    "rootDir": "./src"
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules"]
+}
+```
+
+## Key Features Demonstrated:
+
+1. **Dependency Injection**: Constructor injection with `@inject` decorator
+2. **Interface Binding**: Binding abstractions to concrete implementations
+3. **Symbol-based Tokens**: Using Symbols for type safety
+4. **Multiple Implementations**: Support for different weapon/armor types
+5. **Service Composition**: Building complex services from simpler components
+6. **Container Configuration**: Centralized configuration of dependencies
+
+## Running the Example:
+
+```bash
+npm install
+npm run dev
+```
+
+This example shows a complete IoC setup with Inversify, demonstrating dependency injection, interface-based programming, and flexible component configuration.
+
+
+
+
+
+
+npm install inversify@^6.0.1 reflect-metadata@^0.1.13
+npm install -D typescript@^5.0.0 @types/node@^20.0.0 ts-node@^10.9.0 ts-node-dev@^2.0.0
+
+
+After installation, make sure you have the tsconfig.json file with experimentalDecorators and emitDecoratorMetadata enabled as shown in the previous example.

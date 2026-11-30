@@ -1,0 +1,11 @@
+version: '3'
+services:
+  app1:
+    image: node:20
+    working_dir: /usr/src/app
+    volumes:
+      - ./:/usr/src/app
+    ports:
+      - "3000:3000"
+      - "9229:9229"
+    command: sh -lc "yarn install --frozen-lockfile || yarn install && yarn nodemon --inspect=0.0.0.0:9229 --signal SIGINT --nolazy app1.ts"
